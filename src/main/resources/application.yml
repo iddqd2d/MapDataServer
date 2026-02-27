@@ -1,0 +1,51 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mydb
+    username: admin
+    password: secret
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      pool-name: HikariPool
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+jwt:
+  secret: vDa0AQX9TAfqmPpPGTxwXiOGgCNln8tIVriUi6XMS4
+  token_word: vDa0AQX9TAfqmPpPGTxwXiOGgCNln8tIVriUi6XMS4
+
+pelias:
+  url: http://10.20.2.108:4000/v1/
+
+scheduler:
+  default:
+    cron: "0 0 0 * * *"
+  amazon_fba:
+    enable: false
+  scale:
+    cat:
+      enable: false
+  truckstop:
+    love:
+      enable: false
+      cron: "0 0 0 * * *"
+    travel_center_of_america:
+      enable: false
+      cron: "0 0 0 * * *"
+    pilot_flying_j:
+      enable: false
+      cron: "0 0 0 * * *"
+  weather:
+    us:
+      enable: true
+      cron: "0 */20 * * * *"
+
+
